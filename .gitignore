@@ -1,0 +1,11 @@
+.DS_Store
+.build/
+*.xcodeproj/xcuserdata/
+*.xcworkspace/xcuserdata/
+DerivedData/
+*.swp
+*.swo
+.swiftpm/
+node_modules/
+pnpm-lock.yaml
+package-lock.json

@@ -1,0 +1,12 @@
+{
+  "name": "soundtray",
+  "version": "1.0.0",
+  "description": "macOS menu bar app for audio device switching",
+  "scripts": {
+    "build": "swift build",
+    "build:release": "./scripts/build-app.sh",
+    "install": "./scripts/install.sh",
+    "dev": "swift run",
+    "clean": "rm -rf .build"
+  }
+}
