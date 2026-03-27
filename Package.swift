@@ -8,7 +8,10 @@ let package = Package(
         .executableTarget(
             name: "SoundTray",
             path: "SoundTray",
-            exclude: ["Info.plist"]
+            exclude: ["Info.plist"],
+            linkerSettings: [
+                .linkedFramework("IOBluetooth")
+            ]
         )
     ]
 )

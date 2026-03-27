@@ -20,5 +20,7 @@
     <string>14.0</string>
     <key>CFBundleIconFile</key>
     <string>AppIcon</string>
+    <key>NSBluetoothAlwaysUsageDescription</key>
+    <string>SoundTray needs Bluetooth access to toggle Bluetooth on and off.</string>
 </dict>
 </plist>

@@ -1,7 +1,7 @@
 import AppKit
 
 @MainActor
-class MenuBarController {
+class MenuBarController: NSObject {
     private var statusItem: NSStatusItem?
     private var menuBuilder: TrayMenuBuilder?
 
@@ -35,6 +35,9 @@ class MenuBarController {
         menuBuilder?.onDismissError = { [weak self] in
             self?.handleDismissError()
         }
+        menuBuilder?.onBluetoothToggled = { [weak self] in
+            self?.handleBluetoothToggled()
+        }
         menuBuilder?.onQuit = {
             NSApplication.shared.terminate(nil)
         }
@@ -44,7 +47,9 @@ class MenuBarController {
 
     func updateMenu() {
         guard let menuBuilder = menuBuilder else { return }
-        statusItem?.menu = menuBuilder.buildMenu()
+        let menu = menuBuilder.buildMenu()
+        menu.delegate = self
+        statusItem?.menu = menu
         updateTitle()
     }
 
@@ -108,9 +113,26 @@ class MenuBarController {
         NotificationCenter.default.post(name: .profileActivated, object: nil)
     }
 
+    private func handleBluetoothToggled() {
+        BluetoothManager.shared.toggle()
+        updateMenu()
+    }
+
     private func handleDismissError() {
         appState?.lastError = nil
         updateMenu()
+    }
+}
+
+extension MenuBarController: NSMenuDelegate {
+    func menuNeedsUpdate(_ menu: NSMenu) {
+        guard let menuBuilder = menuBuilder else { return }
+        menu.removeAllItems()
+        let fresh = menuBuilder.buildMenu()
+        for item in fresh.items {
+            fresh.removeItem(item)
+            menu.addItem(item)
+        }
     }
 }
 
