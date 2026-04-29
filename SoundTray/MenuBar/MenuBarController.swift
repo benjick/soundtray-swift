@@ -38,6 +38,11 @@ class MenuBarController: NSObject {
         menuBuilder?.onBluetoothToggled = { [weak self] in
             self?.handleBluetoothToggled()
         }
+        menuBuilder?.onOpenBluetoothSettings = {
+            if let url = URL(string: "x-apple.systempreferences:com.apple.BluetoothSettings") {
+                NSWorkspace.shared.open(url)
+            }
+        }
         menuBuilder?.onQuit = {
             NSApplication.shared.terminate(nil)
         }

@@ -11,6 +11,7 @@ class TrayMenuBuilder {
     var onLaunchAtLoginToggled: (() -> Void)?
     var onOpenProfileCreator: (() -> Void)?
     var onBluetoothToggled: (() -> Void)?
+    var onOpenBluetoothSettings: (() -> Void)?
     var onQuit: (() -> Void)?
 
     init(appState: AppState) {
@@ -34,6 +35,8 @@ class TrayMenuBuilder {
         addProfileSection(to: menu)
         menu.addItem(NSMenuItem.separator())
         addDeviceSubmenus(to: menu)
+        menu.addItem(NSMenuItem.separator())
+        addBluetoothSection(to: menu)
         menu.addItem(NSMenuItem.separator())
         addSettingsSection(to: menu)
         menu.addItem(NSMenuItem.separator())
@@ -137,15 +140,25 @@ class TrayMenuBuilder {
         )
         profileCreatorItem.target = self
         menu.addItem(profileCreatorItem)
+    }
 
+    private func addBluetoothSection(to menu: NSMenu) {
         let bluetoothItem = NSMenuItem(
-            title: "Bluetooth",
+            title: "Bluetooth enabled",
             action: #selector(bluetoothClicked(_:)),
             keyEquivalent: ""
         )
         bluetoothItem.target = self
         bluetoothItem.state = BluetoothManager.shared.isEnabled ? .on : .off
         menu.addItem(bluetoothItem)
+
+        let openBluetoothItem = NSMenuItem(
+            title: "Open Bluetooth...",
+            action: #selector(openBluetoothSettingsClicked(_:)),
+            keyEquivalent: ""
+        )
+        openBluetoothItem.target = self
+        menu.addItem(openBluetoothItem)
     }
 
     private func addQuitItem(to menu: NSMenu) {
@@ -190,6 +203,10 @@ class TrayMenuBuilder {
 
     @objc private func bluetoothClicked(_ sender: NSMenuItem) {
         onBluetoothToggled?()
+    }
+
+    @objc private func openBluetoothSettingsClicked(_ sender: NSMenuItem) {
+        onOpenBluetoothSettings?()
     }
 
     @objc private func quitClicked(_ sender: NSMenuItem) {
